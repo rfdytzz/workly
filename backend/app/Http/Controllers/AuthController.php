@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -37,6 +38,46 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Logout success'
+        ]);
+    }
+
+    public function registerEmployer (Request $request) {
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|confirmed'
+        ]);
+
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => $request->password,
+            'role' => 'employer'
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Your employer account has been successfully added'
+        ]);
+    }
+
+    public function registerJobSeeker (Request $request) {
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|confirmed'
+        ]);
+
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => $request->password,
+            'role' => 'job_seeker'
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Your Job Seeker account has been successfully added'
         ]);
     }
 }
