@@ -48,7 +48,7 @@ class AuthController extends Controller
             'password' => 'required|confirmed'
         ]);
 
-        User::create([
+        $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => $request->password,
@@ -57,7 +57,8 @@ class AuthController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Your employer account has been successfully added'
+            'message' => 'Your employer account has been successfully added',
+            'user' => $user
         ]);
     }
 
@@ -68,7 +69,7 @@ class AuthController extends Controller
             'password' => 'required|confirmed'
         ]);
 
-        User::create([
+        $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => $request->password,
@@ -77,7 +78,8 @@ class AuthController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Your Job Seeker account has been successfully added'
+            'message' => 'Your Job Seeker account has been successfully added',
+            'user' => $user
         ]);
     }
 }
