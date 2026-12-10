@@ -1,21 +1,39 @@
 <script setup>
+import { useAuth } from '@/stores/auth';
 import { Info, Loader2, X } from '@lucide/vue';
+import { storeToRefs } from 'pinia';
 import { ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 const route = useRoute()
-const loading = ref(false)
 
 const showPw = ref(false)
 const togglePw = () => {
     showPw.value = !showPw.value
 }
+
+const credentials = ref({
+    email: '',
+    password: ''
+})
+
+const auth = useAuth()
+const { loading, message, user } = storeToRefs(auth)
+const { login } = auth
+
+const handleLogin = () => {
+    login(credentials.value)
+}
+
+const closeMessage = () => {
+    message.value = ''
+} 
 </script>
 
 <template>
     <div class="flex items-center justify-between w-fit h-20 px-10 fixed">
         <div class="flex items-center gap-5">
-            <h1 class="text-2xl font-semibold">Work<span class="text-blue-700">ly</span></h1>
+            <router-link to="/" class="text-2xl font-semibold">Work<span class="text-blue-700">ly</span></router-link>
             <p class="font-medium italic">Your First Step to Success</p>
         </div>
     </div>
@@ -31,22 +49,22 @@ const togglePw = () => {
                     class="flex items-center justify-center p-2 rounded-r-full">Employer</router-link>
             </div>
 
-            <form action="" class="w-full mt-5 flex flex-col gap-5">
-                <div class="px-4 py-3 justify-between rounded-md flex items-center bg-red-100 text-red-700">
+            <form @submit.prevent="handleLogin" class="w-full mt-5 flex flex-col gap-5">
+                <div v-if="message" class="px-4 py-3 justify-between rounded-md flex items-center bg-red-100 text-red-700">
                     <div class="flex items-center gap-2 text-sm">
                         <info class="size-4"/>
-                        Incorrect Email or Password
+                        {{ message }}
                     </div>
-                    <x class="size-4 cursor-pointer"/>
+                    <x @click="closeMessage" class="size-4 cursor-pointer"/>
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="" class="font-medium text-sm">Email <span class="text-blue-700">*</span></label>
-                    <input type="text" placeholder="Enter your job seeker email" name="" id=""
+                    <input type="text" placeholder="Enter your job seeker email" name="" id="" v-model="credentials.email"
                         class="px-4 py-2 focus:outline-0 border border-gray-200 rounded-md focus:border-blue-700 focus:ring-3 ring-blue-100 transition duration-100">
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="" class="font-medium text-sm">Password <span class="text-blue-700">*</span></label>
-                    <input :type="showPw ? 'text' : 'password'" placeholder="Enter your password" name="" id=""
+                    <input :type="showPw ? 'text' : 'password'" placeholder="Enter your password" name="" id="" v-model="credentials.password"
                         class="px-4 py-2 focus:outline-0 border border-gray-200 rounded-md focus:border-blue-700 focus:ring-3 ring-blue-100 transition duration-100">
                 </div>
                 <div class="flex gap-2">

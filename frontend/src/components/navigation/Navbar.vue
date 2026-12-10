@@ -1,12 +1,21 @@
 <script setup>
-import { Bell, Bookmark, ChevronDown, LogIn, LogOut, Settings, UserCircle } from '@lucide/vue';
-import { ref } from 'vue';
+import { useAuth } from '@/stores/auth';
+import { Bell, Bookmark, ChevronDown, Loader2, LogIn, LogOut, Settings, UserCircle } from '@lucide/vue';
+import { storeToRefs } from 'pinia';
+import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 const route = useRoute()
 const showDetails = ref(false)
 const toggleDetails = () => {
     showDetails.value = !showDetails.value
+}
+
+const { user, loading } = storeToRefs(useAuth())
+const { logout } = useAuth()
+
+const handleLogout = () => {
+    logout()
 }
 </script>
 
@@ -31,15 +40,19 @@ const toggleDetails = () => {
             </button>
             <div class="flex items-end relative justify-center flex-col">
                 <button @click="toggleDetails" class="flex items-center gap-2 cursor-pointer">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsBnjNYQInagDkaYRsT0xTxXYUXRqonoHq8ppo9v0AyP-B1SWSj-jD97Xp&s=10"
+                        <img v-if="user.avatar" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsBnjNYQInagDkaYRsT0xTxXYUXRqonoHq8ppo9v0AyP-B1SWSj-jD97Xp&s=10"
                         class="w-9 h-9 object-cover rounded-full" alt="">
+                        <div v-else class="w-9 h-9 bg-blue-700 rounded-full flex items-center justify-center text-white">
+                            {{ user.name.charAt(0) }}
+                        </div>
+                        <span>{{ user.name }}</span>
                     <ChevronDown />
                 </button>
                 <nav v-if="showDetails" class="absolute mt-55 bg-white py-2 w-50 flex items-start flex-col rounded-md border border-gray-200">
                     <router-link to="" class="flex items-center gap-2 font-medium transition duration-100 hover:bg-blue-700/10 w-full py-1.5 px-4"><UserCircle class="size-5"/>Profile</router-link>
                     <router-link to="" class="flex items-center gap-2 font-medium transition duration-100 hover:bg-blue-700/10 w-full py-1.5 px-4"><Bookmark class="size-5"/>Bookmark</router-link>
                     <router-link to="" class="flex items-center gap-2 font-medium transition duration-100 hover:bg-blue-700/10 w-full py-1.5 px-4"><Settings class="size-5"/>Settings</router-link>
-                    <router-link to="" class="flex items-center gap-2 font-medium transition duration-100 hover:bg-red-700/10 w-full py-1.5 px-4"><LogOut class="size-5"/>Log out</router-link>
+                    <button @click="handleLogout" :disabled="loading" class="flex items-center gap-2 font-medium transition duration-100 hover:bg-red-700/10 w-full py-1.5 px-4"><Loader2 v-if="loading" class="size-5 animate-spin"/><LogOut v-else class="size-5"/>Log out</button>
                 </nav>
             </div>
         </div>

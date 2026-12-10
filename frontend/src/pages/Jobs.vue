@@ -11,7 +11,7 @@ import { Search } from '@lucide/vue';
         <button class="bg-white py-2 px-4 rounded-md flex items-center gap-2"><Search class="size-5"/>Seek</button>
     </div>
     <div class="px-10 ">
-        <div class="grid grid-cols-3 pb-5 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 pb-5 gap-5">
             <div class="bg-white rounded-xl border border-slate-200">
                 <div class="flex items-center justify-between px-5 py-4">
                     <div class="flex items-center gap-3">
