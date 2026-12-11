@@ -1,5 +1,6 @@
-import EmployerLogin from '@/pages/auth/employerLogin.vue'
+import EmployerRegister from '@/pages/auth/EmployerRegister.vue'
 import Login from '@/pages/auth/Login.vue'
+import Register from '@/pages/auth/Register.vue'
 import Forbidden from '@/pages/Forbidden.vue'
 import Home from '@/pages/Home.vue'
 import Jobs from '@/pages/Jobs.vue'
@@ -11,11 +12,12 @@ const router = createRouter({
   routes: [
     { path: '/', component: Home },
     { path: '/login', component: Login, meta: {guest: true} },
-    { path: '/login/employer', component: EmployerLogin, meta: {guest: true} },
+    { path: '/register', component: Register, meta: {guest: true} },
+    { path: '/register/employer', component: EmployerRegister, meta: {guest: true} },
 
     { path: '/forbidden', component: Forbidden },
 
-    { path: '/jobs', component: Jobs, meta: {auth: true, roles: 'job_seeker'} },
+    { path: '/jobs', component: Jobs },
   ],
 })
 

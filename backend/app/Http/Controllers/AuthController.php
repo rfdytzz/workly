@@ -48,6 +48,14 @@ class AuthController extends Controller
             'password' => 'required|confirmed'
         ]);
 
+        $alredy = User::where('email', $request->email)->exists();
+        if ($alredy) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Email has been taken'
+            ], 422);
+        }
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -68,6 +76,14 @@ class AuthController extends Controller
             'email' => 'required|email',
             'password' => 'required|confirmed'
         ]);
+
+        $alredy = User::where('email', $request->email)->exists();
+        if ($alredy) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Email has been taken'
+            ], 422);
+        }
 
         $user = User::create([
             'name' => $request->name,

@@ -41,14 +41,6 @@ const closeMessage = () => {
         <div class="bg-white rounded-md border border-gray-200 w-md p-5 h-fit flex items-center flex-col">
             <h2 class="text-3xl font-semibold">Log In</h2>
 
-            <div class="w-full pt-5 grid grid-cols-2">
-                <router-link to="/login" :class="route.path === '/login' ? 'bg-blue-700 text-white' : 'bg-gray-100'"
-                    class="flex items-center justify-center p-2 rounded-l-full">Job Seeker</router-link>
-                <router-link to="/login/employer"
-                    :class="route.path === '/login/employer' ? 'bg-blue-700 text-white' : 'bg-gray-100'"
-                    class="flex items-center justify-center p-2 rounded-r-full">Employer</router-link>
-            </div>
-
             <form @submit.prevent="handleLogin" class="w-full mt-5 flex flex-col gap-5">
                 <div v-if="message" class="px-4 py-3 justify-between rounded-md flex items-center bg-red-100 text-red-700">
                     <div class="flex items-center gap-2 text-sm">
@@ -80,7 +72,7 @@ const closeMessage = () => {
                     <span v-else>Log in</span>
                 </button>
                 <div class="flex items-center justify-center">
-                    <span class="text-sm">don't have an job seeker account? <router-link to="/register" class="text-blue-700 hover:underline">Register job seekers</router-link></span>
+                    <span class="text-sm">don't have an account? <router-link to="/register" class="text-blue-700 hover:underline">Register</router-link></span>
                 </div>
             </form>
         </div>

@@ -41,15 +41,47 @@ export const useAuth = defineStore('auth', () => {
         }
     }
 
+    const registerJobSeeker = async (data) => {
+        try {
+            loading.value = true
+            message.value = ''
+
+            const res = await api.post('/register/job-seeker', data)
+            router.push('/login')
+        } catch (error) {
+            console.log(error?.response?.data?.message)
+            message.value = error?.response?.data?.message
+        } finally {
+            loading.value = false
+        }
+    }
+
+    const registerEmployer = async (data) => {
+        try {
+            loading.value = true
+            message.value = ''
+
+            const res = await api.post('/register/employer', data)
+            message.value = res.data.message
+            router.push('/login')
+        } catch (error) {
+            console.log(error?.response?.data?.message)
+            message.value = error?.response?.data?.message
+        } finally {
+            loading.value = false
+        }
+    }
+
     const logout = async () => {
         try {
             loading.value = true
             message.value = ''
 
-            const res = await api.post('/logout')
+            await api.post('/logout')
             localStorage.removeItem('token')
 
-            fetchUser()
+            user.value = null
+            router.push('/login')
         } catch (error) {
             console.log(error?.response?.data?.message)
         } finally {
@@ -63,6 +95,8 @@ export const useAuth = defineStore('auth', () => {
         user,
         fetchUser,
         login,
-        logout
+        logout,
+        registerJobSeeker,
+        registerEmployer
     }
 })

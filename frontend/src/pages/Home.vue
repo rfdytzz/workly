@@ -260,11 +260,11 @@ import { Search } from '@lucide/vue';
                 <div class="flex items-center justify-between px-5 py-4">
                     <div class="flex flex-col items-start gap-3">
                         <img class="w-13 h-13"
-                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7iq1rjeI1_G4jRG6O_uENX1rCbgsQeCAMw5ySJBerjQ&s=10"
+                            src="https://images.icon-icons.com/2699/PNG/512/nvidia_logo_icon_169902.png"
                             alt="">
                         <div class="flex flex-col items-start justify-center gap-1">
-                            <span class="text-xs">Google LLC.</span>
-                            <h3 class="font-medium text-sm">Global Technology Company</h3>
+                            <span class="text-xs">Nvidia Corporation</span>
+                            <h3 class="font-medium text-sm">AI Computing & Semiconductor</h3>
                         </div>
                     </div>
                 </div>
@@ -280,11 +280,11 @@ import { Search } from '@lucide/vue';
                 <div class="flex items-center justify-between px-5 py-4">
                     <div class="flex flex-col items-start gap-3">
                         <img class="w-13 h-13"
-                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7iq1rjeI1_G4jRG6O_uENX1rCbgsQeCAMw5ySJBerjQ&s=10"
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-US6KEMa9BzzK_WU9w0wfS6_4oR6hlJ8O9i9uKT6Nrw&s=10"
                             alt="">
                         <div class="flex flex-col items-start justify-center gap-1">
-                            <span class="text-xs">Google LLC.</span>
-                            <h3 class="font-medium text-sm">Global Technology Company</h3>
+                            <span class="text-xs">Amazon Web Services</span>
+                            <h3 class="font-medium text-sm">All-In-One Cloud Infrastructure</h3>
                         </div>
                     </div>
                 </div>
