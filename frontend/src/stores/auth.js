@@ -7,12 +7,14 @@ import router from "@/router";
 export const useAuth = defineStore('auth', () => {
     const loading = ref(false)
     const message = ref('')
+    const errorMessage = ref('')
     const user = ref(null)
 
     const fetchUser = async () => {
         try {
             message.value = ''
-            user.value = ''
+            errorMessage.value = ''
+            user.value = null
 
             const res = await api.get('/user')
             user.value = res.data
@@ -27,15 +29,18 @@ export const useAuth = defineStore('auth', () => {
         try {
             loading.value = true
             message.value = ''
+            errorMessage.value = ''
+
             const res = await api.post('/login', credentials)
 
             message.value = res.data.message
             user.value = res.data.user
+
             localStorage.setItem('token', res.data.token)
             router.push('/')
         } catch (error) {
             console.log(error?.response?.data?.message)
-            message.value = error?.response?.data?.message
+            errorMessage.value = error?.response?.data?.message
         } finally {
             loading.value = false
         }
@@ -45,12 +50,13 @@ export const useAuth = defineStore('auth', () => {
         try {
             loading.value = true
             message.value = ''
+            errorMessage.value = ''
 
             const res = await api.post('/register/job-seeker', data)
             router.push('/login')
         } catch (error) {
             console.log(error?.response?.data?.message)
-            message.value = error?.response?.data?.message
+            errorMessage.value = error?.response?.data?.message
         } finally {
             loading.value = false
         }
@@ -60,13 +66,14 @@ export const useAuth = defineStore('auth', () => {
         try {
             loading.value = true
             message.value = ''
+            errorMessage.value = ''
 
             const res = await api.post('/register/employer', data)
             message.value = res.data.message
             router.push('/login')
         } catch (error) {
             console.log(error?.response?.data?.message)
-            message.value = error?.response?.data?.message
+            errorMessage.value = error?.response?.data?.message
         } finally {
             loading.value = false
         }
@@ -76,6 +83,7 @@ export const useAuth = defineStore('auth', () => {
         try {
             loading.value = true
             message.value = ''
+            errorMessage.value = ''
 
             await api.post('/logout')
             localStorage.removeItem('token')
@@ -92,6 +100,7 @@ export const useAuth = defineStore('auth', () => {
     return {
         loading,
         message,
+        errorMessage,
         user,
         fetchUser,
         login,

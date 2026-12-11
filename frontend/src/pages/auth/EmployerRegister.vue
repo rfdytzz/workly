@@ -13,7 +13,7 @@ const togglePw = () => {
 }
 
 const auth = useAuth()
-const { loading, message } = storeToRefs(auth)
+const { loading, message, errorMessage } = storeToRefs(auth)
 const { registerEmployer } = auth
 
 const data = ref({
@@ -29,6 +29,7 @@ const handleRegister = () => {
 
 const closeMessage = () => {
     message.value = ''
+    errorMessage.value = ''
 }
 </script>
 
@@ -42,7 +43,6 @@ const closeMessage = () => {
     <div class="flex w-full h-fit py-10 items-center justify-center">
         <div class="bg-white rounded-md border border-gray-200 w-md p-5 h-fit flex items-center flex-col">
             <h2 class="text-3xl font-semibold">Register</h2>
-            {{ data }}
 
             <div class="w-full pt-5 grid grid-cols-2">
                 <router-link to="/register" :class="route.path === '/register' ? 'bg-blue-700 text-white' : 'bg-gray-100'"
@@ -53,10 +53,17 @@ const closeMessage = () => {
             </div>
 
             <form @submit.prevent="handleRegister" class="w-full mt-5 flex flex-col gap-5">
-                <div v-if="message" class="px-4 py-3 justify-between rounded-md flex items-center bg-red-100 text-red-700">
+                <div v-if="message" class="px-4 py-3 justify-between rounded-md flex items-center bg-green-100 text-green-700">
                     <div class="flex items-center gap-2 text-sm">
                         <Info class="size-4" />
                         {{ message }}
+                    </div>
+                    <X @click="closeMessage" class="size-4 cursor-pointer" />
+                </div>
+                <div v-if="errorMessage" class="px-4 py-3 justify-between rounded-md flex items-center bg-red-100 text-red-700">
+                    <div class="flex items-center gap-2 text-sm">
+                        <Info class="size-4" />
+                        {{ errorMessage }}
                     </div>
                     <X @click="closeMessage" class="size-4 cursor-pointer" />
                 </div>

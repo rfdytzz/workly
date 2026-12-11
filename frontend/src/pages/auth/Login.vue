@@ -18,7 +18,7 @@ const credentials = ref({
 })
 
 const auth = useAuth()
-const { loading, message, user } = storeToRefs(auth)
+const { loading, message, errorMessage, user } = storeToRefs(auth)
 const { login } = auth
 
 const handleLogin = () => {
@@ -27,6 +27,7 @@ const handleLogin = () => {
 
 const closeMessage = () => {
     message.value = ''
+    errorMessage.value = ''
 } 
 </script>
 
@@ -42,10 +43,17 @@ const closeMessage = () => {
             <h2 class="text-3xl font-semibold">Log In</h2>
 
             <form @submit.prevent="handleLogin" class="w-full mt-5 flex flex-col gap-5">
-                <div v-if="message" class="px-4 py-3 justify-between rounded-md flex items-center bg-red-100 text-red-700">
+                <div v-if="message" class="px-4 py-3 justify-between rounded-md flex items-center bg-green-100 text-green-700">
                     <div class="flex items-center gap-2 text-sm">
                         <info class="size-4"/>
                         {{ message }}
+                    </div>
+                    <x @click="closeMessage" class="size-4 cursor-pointer"/>
+                </div>
+                <div v-if="errorMessage" class="px-4 py-3 justify-between rounded-md flex items-center bg-red-100 text-red-700">
+                    <div class="flex items-center gap-2 text-sm">
+                        <info class="size-4"/>
+                        {{ errorMessage }}
                     </div>
                     <x @click="closeMessage" class="size-4 cursor-pointer"/>
                 </div>
